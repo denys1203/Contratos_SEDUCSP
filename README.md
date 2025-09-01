@@ -29,11 +29,15 @@ A SEDUC-SP gerencia:
 - **Projeções Temporais**: Análise de tendências e previsões baseadas em dados históricos
 - **Visualizações Avançadas**: Gráficos interativos com Plotly/Dash
 
+![Dashboard SEDUC - Visão Geral](read_me1.png)
+
 ### Relatórios Executivos
 - **Geração Automática de PDF**: Relatórios profissionais com gráficos e tabelas
 - **Análise de Urgência**: Priorização de contratos por risco e prazo de vencimento
 - **Distribuição por Área**: Análise de contratos por assunto planejado
 - **Top Credores**: Ranking dos principais fornecedores por valor
+
+![Relatório Executivo - Exemplo](read_me2.png)
 
 ### Sistema de Projeções
 - **Forecasting Temporal**: Análise de tendências usando modelos estatísticos
