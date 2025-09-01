@@ -613,7 +613,178 @@ class DashboardSEDUC:
 
     def criar_dashboard(self):
         self.app = Dash(__name__, suppress_callback_exceptions=True)
+        
+        # >>> ADIÇÃO: título da aba
+        self.app.title = "SEDUC | Contratos — Risco & Forecast"
+        
+        # >>> ADIÇÃO: metatags para WhatsApp/LinkedIn/Twitter
+        public_base = os.getenv("PUBLIC_BASE_URL", "").rstrip("/")
+        og_image = (public_base + "/assets/og-image.png") if public_base else "/assets/og-image.png"
+        og_url = public_base if public_base else ""
+        
+        desc = ("Valores, vencimentos, principais credores e previsões de renovação/risco. "
+                "Subsecretaria optou por nao continuar, feito por Denys Santos.")
+        
+        self.app.index_string = f"""<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title>{{%title%}}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="theme-color" content="#2563eb"/>
 
+    <!-- Descrição curta (aparece em alguns apps) -->
+    <meta name="description" content="{desc}"/>
+
+    <!-- Open Graph (WhatsApp/LinkedIn/Facebook) -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="SEDUC — Contratos"/>
+    <meta property="og:title" content="SEDUC | Contratos — Risco & Forecast"/>
+    <meta property="og:description" content="{desc}"/>
+    <meta property="og:image" content="{og_image}"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:url" content="{og_url}"/>
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="SEDUC | Contratos — Risco & Forecast"/>
+    <meta name="twitter:description" content="{desc}"/>
+    <meta name="twitter:image" content="{og_image}"/>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/favicon.png"/>
+
+    {{%favicon%}}
+    {{%css%}}
+    
+    <script>
+(function(){{
+  try{{
+    const url = new URL(window.location.href);
+    const qpUid = url.searchParams.get('uid');
+    const stored = localStorage.getItem('seduc_uid');
+    const uid = qpUid || stored || (Math.random().toString(36).slice(2) + Date.now().toString(36));
+    if (!stored) localStorage.setItem('seduc_uid', uid);
+
+    navigator.sendBeacon && navigator.sendBeacon('/__track', new Blob([JSON.stringify({{
+      uid,
+      href: location.href,
+      ref: document.referrer || '',
+      ua: navigator.userAgent || '',
+      lang: navigator.language || '',
+      tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
+      screen: (screen.width + 'x' + screen.height)
+    }})], {{type: 'application/json'}})) ||
+    fetch('/__track', {{
+      method: 'POST',
+      headers: {{'Content-Type':'application/json'}},
+      keepalive: true,
+      body: JSON.stringify({{
+        uid,
+        href: location.href,
+        ref: document.referrer || '',
+        ua: navigator.userAgent || '',
+        lang: navigator.language || '',
+        tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
+        screen: (screen.width + 'x' + screen.height)
+      }})
+    }});
+  }} catch(e){{}}
+}})();
+</script>
+  </head>
+  <body>
+    {{%app_entry%}}
+    <footer>
+      {{%config%}}
+      {{%scripts%}}
+      {{%renderer%}}
+    </footer>
+  </body>
+        </html>"""
+        
+        # ===== Tracking de visitas (local, CSV) =====
+        from flask import request, Response, abort
+        import csv
+
+        server = self.app.server
+        os.makedirs("logs", exist_ok=True)
+        _VISITS_CSV = os.path.join("logs", "visits.csv")
+        _VISIT_FIELDS = ["ts_utc","ip","uid","href","ref","lang","tz","screen","ua"]
+
+        @server.post("/__track")
+        def __track():
+            try:
+                data = request.get_json(force=True, silent=True) or {}
+                # IP real atrás do Cloudflare Tunnel
+                ip = (request.headers.get("CF-Connecting-IP")
+                      or request.headers.get("X-Forwarded-For")
+                      or request.remote_addr or "")
+                ts = pd.Timestamp.utcnow().tz_localize("UTC").isoformat()
+
+                row = {
+                    "ts_utc": ts,
+                    "ip": str(ip),
+                    "uid": str(data.get("uid",""))[:120],
+                    "href": str(data.get("href",""))[:1024],
+                    "ref": str(data.get("ref",""))[:512],
+                    "lang": str(data.get("lang",""))[:32],
+                    "tz": str(data.get("tz",""))[:64],
+                    "screen": str(data.get("screen",""))[:32],
+                    "ua": str(data.get("ua",""))[:512]
+                }
+                write_header = not os.path.exists(_VISITS_CSV)
+                with open(_VISITS_CSV, "a", newline="", encoding="utf-8") as f:
+                    w = csv.DictWriter(f, fieldnames=_VISIT_FIELDS)
+                    if write_header:
+                        w.writeheader()
+                    w.writerow(row)
+                return ("", 204)
+            except Exception:
+                return ("", 204)
+
+        # Página simples de admin (protege com token)
+        @server.get("/admin/visits")
+        def __visits_admin():
+            token_required = os.getenv("ADMIN_TOKEN", "")
+            if token_required and request.args.get("token") != token_required:
+                return abort(403)
+
+            if not os.path.exists(_VISITS_CSV):
+                return Response("<h3 style='font-family:Arial'>Sem registros ainda.</h3>", mimetype="text/html")
+
+            rows = []
+            with open(_VISITS_CSV, encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+
+            # Mostra mais recentes primeiro
+            rows = rows[::-1]
+            def td(x): return (x or "").replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+            head = "".join(f"<th>{h}</th>" for h in ["#"] + _VISIT_FIELDS)
+            body = "".join(
+                f"<tr><td>{i+1}</td>" + "".join(f"<td>{td(r.get(c,''))}</td>" for c in _VISIT_FIELDS) + "</tr>"
+                for i, r in enumerate(rows)
+            )
+            html = f"""
+            <html><head><meta charset="utf-8">
+            <title>Visitas</title>
+            <style>
+              body{{font-family:Arial, sans-serif; max-width:1300px; margin:24px auto;}}
+              table{{border-collapse:collapse; width:100%}}
+              th,td{{border:1px solid #e5e7eb; padding:6px 8px; font-size:13px; text-align:left}}
+              th{{background:#f3f4f6}}
+              .muted{{color:#6b7280}}
+            </style></head>
+            <body>
+              <h2>Visitas <span class="muted">(total {len(rows)})</span></h2>
+              <p class="muted">Dica: compartilhe links com <code>?uid=nome_da_pessoa</code> para identificar quem abriu.</p>
+              <table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>
+            </body></html>
+            """
+            return Response(html, mimetype="text/html")
+        # ===== /tracking =====
+        
         tab_base = {'padding':'12px 18px','fontWeight':'600','border':'none','backgroundColor':self.colors['white'],
                     'color': self.colors['primary'], 'borderRight':'1px solid #e5e7eb','borderBottom':'3px solid transparent'}
         tab_selected = {**tab_base, 'borderBottom': f'3px solid {self.colors["accent"]}'}

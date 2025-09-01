@@ -1,56 +1,127 @@
-# 🎓 SEDUC Intelligent Dashboard
+# SEDUC - Sistema de Gestão de Contratos e Projeções
 
-Dashboard inteligente para a Secretaria de Educação do Estado de São Paulo
+Sistema inteligente para análise e gestão de contratos da Secretaria de Educação do Estado de São Paulo, com funcionalidades de projeção e análise preditiva.
 
-## 📊 Sobre o Projeto
+## Sobre o Projeto
 
-Este projeto desenvolve dashboards inteligentes e explicativos para a SEDUC-SP, utilizando técnicas de Machine Learning para transformar dados operacionais em insights acionáveis.
+Este projeto desenvolve um sistema integrado para a SEDUC-SP que transforma dados operacionais de contratos em insights acionáveis através de dashboards interativos e relatórios executivos automatizados.
 
-### 🎯 Objetivos
+### Objetivos Principais
 
-- **Automatizar análises** de dados operacionais da rede educacional
-- **Identificar padrões** e anomalias em contratos, pesquisas e licitações
-- **Criar dashboards explicativos** que tornem dados complexos acessíveis
+- **Gestão Inteligente de Contratos**: Monitoramento automatizado de contratos ativos com alertas de vencimento
+- **Análise Preditiva**: Projeções baseadas em dados históricos para planejamento estratégico
+- **Relatórios Executivos**: Geração automática de relatórios em PDF com KPIs e visualizações
+- **Dashboard Interativo**: Interface web para análise em tempo real dos dados contratuais
 
-## 🏛️ Contexto Operacional
+## Contexto Operacional
 
 A SEDUC-SP gerencia:
 - **3 milhões de alunos** em todo o estado
 - **5.400+ escolas** espalhadas em 645 municípios
 - **91 diretorias de ensino** regionais
+- **Contratos ativos** com valores significativos e prazos variados
 
-## 🚀 Módulos do Dashboard
+## Funcionalidades Principais
 
-### 📋 Pesquisas
-- Análise de pesquisas quinzenais/mensais das diretorias
-- Mapas de calor de problemas por região
-- Identificação de padrões sazonais e regionais
+### Dashboard Interativo
+- **KPIs em Tempo Real**: Valor total de contratos, quantidade ativa, vencimentos próximos
+- **Análise por Unidade Gestora**: Distribuição de contratos e valores por UG
+- **Projeções Temporais**: Análise de tendências e previsões baseadas em dados históricos
+- **Visualizações Avançadas**: Gráficos interativos com Plotly/Dash
 
-### 📄 Contratos
-- Monitoramento inteligente de contratos ativos
-- Alertas de vencimento e renovação
-- Detecção de anomalias em valores
+### Relatórios Executivos
+- **Geração Automática de PDF**: Relatórios profissionais com gráficos e tabelas
+- **Análise de Urgência**: Priorização de contratos por risco e prazo de vencimento
+- **Distribuição por Área**: Análise de contratos por assunto planejado
+- **Top Credores**: Ranking dos principais fornecedores por valor
 
-### 🏛️ Licitações
-- Análise preditiva de processos de licitação
-- Identificação de fatores de sucesso/falha
+### Sistema de Projeções
+- **Forecasting Temporal**: Análise de tendências usando modelos estatísticos
+- **Identificação de Padrões**: Detecção de sazonalidade e anomalias
+- **Alertas Inteligentes**: Sistema de notificações baseado em análise preditiva
 
-## 🛠️ Tecnologias
+## Arquivos de Dados
 
-- **Python** + **explainerdashboard** + **scikit-learn**
-- **Plotly/Dash** para visualizações interativas
-- **SHAP** para explicabilidade de modelos
+**Importante**: O sistema requer o arquivo "Base CED" (CSV) para funcionamento. Este arquivo deve conter:
+- Informações de contratos ativos
+- Datas de vigência e vencimento
+- Valores contratuais
+- Unidades gestoras e credores
+- Assuntos planejados
 
-## 🚀 Como Executar
+## Tecnologias Utilizadas
 
-1. Clone o repositório
-2. Instale as dependências: `pip install -r requirements.txt`
-3. Execute o dashboard: `python dashboard.py`
-4. Acesse: http://localhost:8050
+- **Python 3.13**: Linguagem principal
+- **Dash/Plotly**: Framework para dashboards interativos
+- **Pandas/NumPy**: Manipulação e análise de dados
+- **StatsModels**: Análise de séries temporais e projeções
+- **ReportLab**: Geração de relatórios em PDF
+- **Kaleido**: Exportação de gráficos estáticos
 
-## 🚀 Status
+## Instalação e Execução
 
-Projeto em desenvolvimento ativo 🚀
+### Pré-requisitos
+- Python 3.8+
+- Arquivo "Base CED" no formato CSV
+
+### Instalação
+```bash
+# Clone o repositório
+git clone [URL_DO_REPOSITORIO]
+
+# Navegue para o diretório
+cd Publicar_Git
+
+# Crie ambiente virtual (recomendado)
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# ou
+venv\Scripts\activate     # Windows
+
+# Instale as dependências
+pip install -r requirements.txt
+```
+
+### Execução
+
+#### Dashboard Interativo
+```bash
+python dashboard.py
+```
+Acesse: http://localhost:8050
+
+#### Relatório Executivo
+```bash
+python relatorio_pdf.py
+```
+Gera: `relatorio_contratos.pdf`
+
+## Estrutura do Projeto
+
+```
+Publicar_Git/
+├── dashboard.py              # Dashboard interativo principal
+├── relatorio_pdf.py          # Gerador de relatórios em PDF
+├── requirements.txt          # Dependências Python
+├── Procfile                 # Configuração para deploy
+├── assets/                  # Recursos estáticos
+├── temp_figs/               # Figuras temporárias para PDF
+└── src/                     # Código fonte organizado
+    ├── dashboards/          # Módulos de dashboard
+    └── models/              # Modelos de dados e ML
+```
+
+## Deploy
+
+O projeto está configurado para deploy em plataformas como Heroku através do `Procfile` e `runtime.txt`.
+
+## Contribuição
+
+Este projeto foi desenvolvido para a Secretaria de Educação do Estado de São Paulo como parte de iniciativas de modernização e otimização de processos.
+
+## Status
+
+**Ativo e em desenvolvimento contínuo** - Sistema funcional com foco em contratos e projeções.
 
 ---
 
