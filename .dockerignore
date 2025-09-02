@@ -37,9 +37,10 @@ deploy.sh
 *.bak
 *.backup
 *.old
-temp_figs/
-logs/
-notebooks/
-sql/
-src/
-_img/
+# Diretórios removidos (não utilizados)
+# temp_figs/
+# logs/
+# notebooks/
+# sql/
+# src/
+# _img/

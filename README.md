@@ -4,13 +4,12 @@ Sistema inteligente para análise e gestão de contratos da Secretaria de Educa�
 
 ## Sobre o Projeto
 
-Este projeto desenvolve um sistema integrado para a SEDUC-SP que transforma dados operacionais de contratos em insights acionáveis através de dashboards interativos e relatórios executivos automatizados.
+Este projeto desenvolve um sistema integrado para a SEDUC-SP que transforma dados operacionais de contratos em insights acionáveis através de dashboards interativos.
 
 ### Objetivos Principais
 
 - **Gestão Inteligente de Contratos**: Monitoramento automatizado de contratos ativos com alertas de vencimento
 - **Análise Preditiva**: Projeções baseadas em dados históricos para planejamento estratégico
-- **Relatórios Executivos**: Geração automática de relatórios em PDF com KPIs e visualizações
 - **Dashboard Interativo**: Interface web para análise em tempo real dos dados contratuais
 
 ## Contexto Operacional
@@ -31,13 +30,7 @@ A SEDUC-SP gerencia:
 
 ![Dashboard SEDUC - Visão Geral](read_me1.png)
 
-### Relatórios Executivos
-- **Geração Automática de PDF**: Relatórios profissionais com gráficos e tabelas
-- **Análise de Urgência**: Priorização de contratos por risco e prazo de vencimento
-- **Distribuição por Área**: Análise de contratos por assunto planejado
-- **Top Credores**: Ranking dos principais fornecedores por valor
 
-![Relatório Executivo - Exemplo](read_me2.png)
 
 ### Sistema de Projeções
 - **Forecasting Temporal**: Análise de tendências usando modelos estatísticos
@@ -59,7 +52,6 @@ A SEDUC-SP gerencia:
 - **Dash/Plotly**: Framework para dashboards interativos
 - **Pandas/NumPy**: Manipulação e análise de dados
 - **StatsModels**: Análise de séries temporais e projeções
-- **ReportLab**: Geração de relatórios em PDF
 - **Kaleido**: Exportação de gráficos estáticos
 
 ## 🌐 Acesso Online
@@ -108,22 +100,17 @@ python dashboard.py
 ```
 Acesse: http://localhost:8050
 
-#### Relatório Executivo
-```bash
-python relatorio_pdf.py
-```
-Gera: `relatorio_contratos.pdf`
+
 
 ## Estrutura do Projeto
 
 ```
 Publicar_Git/
 ├── dashboard.py              # Dashboard interativo principal
-├── relatorio_pdf.py          # Gerador de relatórios em PDF
 ├── requirements.txt          # Dependências Python
-├── Procfile                 # Configuração para deploy
+├── Dockerfile               # Imagem containerizada
+├── deploy.sh                # Script de deploy automatizado
 ├── assets/                  # Recursos estáticos
-├── temp_figs/               # Figuras temporárias para PDF
 └── src/                     # Código fonte organizado
     ├── dashboards/          # Módulos de dashboard
     └── models/              # Modelos de dados e ML

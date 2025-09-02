@@ -199,6 +199,15 @@ logs/
 .gcloud/
 gcloud-service-key.json
 
+# Arquivos removidos (não utilizados)
+relatorio_pdf.py
+relatorio_contratos.pdf
+read_me2.png
+config.py
+exemplo_dados.csv
+USAGE.md
+README_DEPLOY.md
+
 # Temporary files
 *.tmp
 *.temp

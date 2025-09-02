@@ -2,6 +2,25 @@
 
 Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
+## [2.2.0] - 2025-01-02
+
+### 🧹 Limpeza e Otimização
+- **Remoção do módulo de relatórios PDF** (relatorio_pdf.py)
+- **Limpeza de arquivos não utilizados** (temp_figs/, logs/, notebooks/, sql/, src/, _img/)
+- **Simplificação do requirements.txt** (removidas dependências desnecessárias)
+- **Atualização da documentação** para focar apenas no dashboard
+- **Estrutura do projeto simplificada** e mais limpa
+
+### Removido
+- `relatorio_pdf.py` - Gerador de relatórios em PDF
+- `relatorio_contratos.pdf` - Arquivo de exemplo
+- `read_me2.png` - Imagem do relatório
+- `config.py` - Configurações não utilizadas
+- `exemplo_dados.csv` - Arquivo de exemplo
+- `USAGE.md` - Documentação não utilizada
+- `README_DEPLOY.md` - Documentação duplicada
+- Diretórios vazios e não utilizados
+
 ## [2.1.0] - 2025-01-02
 
 ### ✅ Deploy em Produção
@@ -24,10 +43,8 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 ### Adicionado
 - Sistema completo de gestão de contratos
 - Dashboard interativo com Dash/Plotly
-- Gerador automático de relatórios em PDF
 - Sistema de projeções e forecasting
 - Análise de risco e priorização de contratos
-- Configuração centralizada via `config.py`
 - Documentação completa de uso e deploy
 
 ### Alterado
@@ -39,13 +56,15 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 ### Removido
 - Módulos de análise de pesquisas
 - Sistema de licitações
+- Gerador de relatórios em PDF (relatorio_pdf.py)
 - Funcionalidades não relacionadas a contratos
+- Arquivos e diretórios não utilizados (temp_figs/, logs/, notebooks/, sql/, src/, _img/)
 
 ### Arquivos Principais
 - `dashboard.py` - Dashboard interativo principal
-- `relatorio_pdf.py` - Gerador de relatórios
-- `config.py` - Configurações centralizadas
 - `requirements.txt` - Dependências atualizadas
+- `Dockerfile` - Imagem containerizada
+- `deploy.sh` - Script de deploy automatizado
 
 ## [1.0.0] - 2024-XX-XX
 
