@@ -2,6 +2,23 @@
 
 Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
+## [2.1.0] - 2025-01-02
+
+### ✅ Deploy em Produção
+- **Deploy realizado com sucesso no Google Cloud Run**
+- **URL pública ativa**: https://seduc-contratos-804677531336.southamerica-east1.run.app
+- **Instância sempre ativa** (min-instances=1)
+- **HTTPS automático** e acesso público controlado
+- **Imagem Docker imutável** com dados embutidos
+- **Versões pinadas** para máxima estabilidade
+
+### Adicionado
+- Configuração completa de deploy no Google Cloud Run
+- Dockerfile otimizado para produção
+- Scripts de deploy automatizado (`deploy.sh`)
+- Documentação completa de deploy (`DEPLOY_CLOUD.md`)
+- Monitoramento e logs no Google Cloud Console
+
 ## [2.0.0] - 2025-01-XX
 
 ### Adicionado

@@ -62,7 +62,21 @@ A SEDUC-SP gerencia:
 - **ReportLab**: Geração de relatórios em PDF
 - **Kaleido**: Exportação de gráficos estáticos
 
-## Instalação e Execução
+## 🌐 Acesso Online
+
+**Dashboard disponível 24/7:**
+```
+https://seduc-contratos-804677531336.southamerica-east1.run.app
+```
+
+✅ **Características:**
+- Instância sempre ativa (nunca "dorme")
+- HTTPS automático e seguro
+- Imagem imutável com dados embutidos
+- Versões pinadas para máxima estabilidade
+- Acessível de qualquer lugar, a qualquer momento
+
+## Instalação e Execução Local
 
 ### Pré-requisitos
 - Python 3.8+
@@ -86,7 +100,7 @@ venv\Scripts\activate     # Windows
 pip install -r requirements.txt
 ```
 
-### Execução
+### Execução Local
 
 #### Dashboard Interativo
 ```bash
@@ -117,7 +131,21 @@ Publicar_Git/
 
 ## Deploy
 
-O projeto está configurado para deploy em plataformas como Heroku através do `Procfile` e `runtime.txt`.
+### ✅ Deploy Ativo no Google Cloud Run
+O sistema está **deployed e funcionando** no Google Cloud Run com as seguintes características:
+
+- **URL Pública**: https://seduc-contratos-804677531336.southamerica-east1.run.app
+- **Região**: southamerica-east1 (São Paulo)
+- **Configuração**: Instância sempre ativa (min-instances=1)
+- **Segurança**: HTTPS automático, acesso público controlado
+- **Estabilidade**: Imagem Docker imutável com dados embutidos
+
+### Configuração de Deploy
+O projeto inclui:
+- `Dockerfile`: Imagem containerizada
+- `requirements.txt`: Dependências pinadas
+- `deploy.sh`: Script de deploy automatizado
+- `DEPLOY_CLOUD.md`: Documentação completa de deploy
 
 ## Contribuição
 
@@ -125,7 +153,12 @@ Este projeto foi desenvolvido para a Secretaria de Educação do Estado de São 
 
 ## Status
 
-**Ativo e em desenvolvimento contínuo** - Sistema funcional com foco em contratos e projeções.
+**✅ PRODUÇÃO ATIVA** - Sistema deployed e funcionando 24/7 no Google Cloud Run.
+
+- **Dashboard Online**: Disponível publicamente com instância sempre ativa
+- **Estabilidade**: Imagem imutável com versões pinadas
+- **Monitoramento**: Logs e métricas disponíveis no Google Cloud Console
+- **Manutenção**: Sistema autogerenciado com alta disponibilidade
 
 ---
 

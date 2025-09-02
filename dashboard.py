@@ -93,7 +93,9 @@ def categorize_days_left(d):
 # ---------- Carga & preparação ----------
 def load_and_prepare(csv_path=DEFAULT_CSV_PATH):
     if not os.path.exists(csv_path):
-        logger.warning(f"Arquivo não encontrado: {csv_path}")
+        logger.error(f"Arquivo não encontrado: {csv_path}")
+        print(f"❌ ERRO: Arquivo '{csv_path}' não encontrado!")
+        print("   Certifique-se de que o arquivo está na raiz do projeto.")
         return None
     hdr_row, enc, sep = detect_header_row(csv_path)
     try:
@@ -289,6 +291,12 @@ class DashboardSEDUC:
     def __init__(self, csv_path=DEFAULT_CSV_PATH):
         self.csv_path = csv_path
         self.df = load_and_prepare(csv_path)
+        
+        # Verificação do CSV
+        if self.df is not None:
+            logger.info("Colunas finais: %s", list(self.df.columns))
+            logger.info("Registros: %d | valor_num>0: %d", len(self.df), int((self.df.get("valor_num", 0) > 0).sum()))
+        
         self.colors = {
             'primary': '#1f2937','secondary': '#4b5563','accent': '#2563eb',
             'success': '#16a34a','warning': '#d97706','danger':  '#dc2626',
@@ -310,11 +318,11 @@ class DashboardSEDUC:
                 return [{'label': v, 'value': v} for v in vals]
             return []
         return html.Div([
-            html.Div([html.Label("UG"), dcc.Dropdown(opts("ug"), id="f-ug", multi=True, placeholder="Todas")],
+            html.Div([html.Label("UG"), dcc.Dropdown(opts("ug"), id="f-ug", multi=True, placeholder="Todas", persistence=True, persistence_type="session")],
                      style={'flex':'1','minWidth':'200px','marginRight':'8px'}),
-            html.Div([html.Label("Área"), dcc.Dropdown(opts("assunto"), id="f-area", multi=True, placeholder="Todas")],
+            html.Div([html.Label("Área"), dcc.Dropdown(opts("assunto"), id="f-area", multi=True, placeholder="Todas", persistence=True, persistence_type="session")],
                      style={'flex':'1','minWidth':'260px','marginRight':'8px'}),
-            html.Div([html.Label("Processo"), dcc.Dropdown(opts("processo"), id="f-processo", multi=True, placeholder="Todos")],
+            html.Div([html.Label("Processo"), dcc.Dropdown(opts("processo"), id="f-processo", multi=True, placeholder="Todos", persistence=True, persistence_type="session")],
                      style={'flex':'1','minWidth':'240px'}),
         ], style={'display':'flex','flexWrap':'wrap','gap':'6px','margin':'6px 0 12px'})
 
@@ -798,7 +806,7 @@ class DashboardSEDUC:
                     html.H1("Contratos", style={'color': self.colors['primary'], 'margin':0, 'fontSize':'2.1em', 'fontWeight':'bold'}),
                 ])
             ]),
-            dcc.Tabs(id='tabs-main', value='contratos',
+            dcc.Tabs(id='tabs-main', value='contratos', persistence=True, persistence_type='local',
                      style={'borderBottom':'1px solid #e5e7eb','margin':'12px 0 16px'},
                      children=[dcc.Tab(label='Contratos', value='contratos', style=tab_base, selected_style=tab_selected)]),
             html.Div(id='tab-content'),
@@ -808,13 +816,13 @@ class DashboardSEDUC:
         @self.app.callback(Output('tab-content', 'children'), Input('tabs-main', 'value'))
         def render_tab_content(mod):
             if mod == 'contratos':
-                sub_tabs = dcc.Tabs(id='sub-contratos', value='gerais',
+                sub_tabs = dcc.Tabs(id='sub-contratos', value='gerais', persistence=True, persistence_type='local',
                                     style={'backgroundColor': self.colors['white'],'marginTop':'6px'},
                                     children=[
                                         dcc.Tab(label='Gerais', value='gerais', style=sub_tab_base, selected_style=sub_tab_selected),
                                         dcc.Tab(label='Emergenciais', value='emergenciais', style=sub_tab_base, selected_style=sub_tab_selected),
                                     ])
-                vision = dcc.Tabs(id='vision-contratos', value='diagnostico',
+                vision = dcc.Tabs(id='vision-contratos', value='diagnostico', persistence=True, persistence_type='local',
                                   style={'backgroundColor': self.colors['white'],'margin':'6px 0 10px'},
                                   children=[
                                       dcc.Tab(label='Execução (Diagnóstico)', value='diagnostico', style=sub_tab_base, selected_style=sub_tab_selected),
@@ -824,7 +832,8 @@ class DashboardSEDUC:
                 whatif = html.Div([
                     html.Label("What-if (apenas em Forecast): aumentar propensão à prorrogação (p.p.)"),
                     dcc.Slider(id="s-prop-lift", min=0, max=40, step=5, value=0,
-                               marks={i:f"+{i}" for i in range(0,41,10)})
+                               marks={i:f"+{i}" for i in range(0,41,10)},
+                               persistence=True, persistence_type="session")
                 ], style={'margin':'6px 0 12px'})
 
                 return html.Div([html.Div([sub_tabs, vision]),
@@ -842,6 +851,14 @@ class DashboardSEDUC:
             prevent_initial_call=False
         )
         def render_contratos(sub, visao, ug, area, processo, prop_lift, data):
+            # NORMALIZAÇÃO DEFENSIVA
+            sub = sub or "gerais"
+            visao = visao or "diagnostico"
+            ug = ug or []
+            area = area or []
+            processo = processo or []
+            prop_lift = prop_lift or 0
+
             if data is None:
                 return html.Div([
                     html.H3("Aguardando dados", style={'color': self.colors['primary']}),
@@ -882,7 +899,7 @@ class DashboardSEDUC:
 
         return self.app
 
-    def executar(self, port=8053):
+    def executar(self, port=8050):
         if not hasattr(self, "app") or self.app is None:
             self.criar_dashboard()
         port = int(os.environ.get("PORT", port))  # usa PORT do ambiente (Render/Heroku)

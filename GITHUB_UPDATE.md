@@ -1,4 +1,8 @@
-# Atualização do GitHub - Sistema SEDUC v2.0
+# Atualização do GitHub - Sistema SEDUC v2.1
+
+## ✅ **DEPLOY EM PRODUÇÃO REALIZADO**
+
+**URL Ativa**: https://seduc-contratos-804677531336.southamerica-east1.run.app
 
 Este documento contém as instruções para atualizar seu repositório GitHub com a nova versão do sistema SEDUC.
 

@@ -195,6 +195,10 @@ logs/
 .env.local
 .env.production
 
+# Google Cloud
+.gcloud/
+gcloud-service-key.json
+
 # Temporary files
 *.tmp
 *.temp
