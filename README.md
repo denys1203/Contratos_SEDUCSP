@@ -54,7 +54,7 @@ A SEDUC-SP gerencia:
 - **StatsModels**: Análise de séries temporais e projeções
 - **Kaleido**: Exportação de gráficos estáticos
 
-## 🌐 Acesso Online
+## Acesso Online
 
 **Dashboard disponível 24/7:**
 ```
@@ -118,7 +118,7 @@ Publicar_Git/
 
 ## Deploy
 
-### ✅ Deploy Ativo no Google Cloud Run
+### Deploy Ativo no Google Cloud Run
 O sistema está **deployed e funcionando** no Google Cloud Run com as seguintes características:
 
 - **URL Pública**: https://seduc-contratos-804677531336.southamerica-east1.run.app
@@ -140,7 +140,7 @@ Este projeto foi desenvolvido para a Secretaria de Educação do Estado de São 
 
 ## Status
 
-**✅ PRODUÇÃO ATIVA** - Sistema deployed e funcionando 24/7 no Google Cloud Run.
+**PRODUÇÃO ATIVA** - Sistema deployed e funcionando 24/7 no Google Cloud Run.
 
 - **Dashboard Online**: Disponível publicamente com instância sempre ativa
 - **Estabilidade**: Imagem imutável com versões pinadas

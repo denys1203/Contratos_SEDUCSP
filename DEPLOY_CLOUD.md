@@ -1,27 +1,27 @@
 # Deploy no Google Cloud Run - Sistema SEDUC
 
-## ✅ **DEPLOY REALIZADO COM SUCESSO!**
+## **DEPLOY REALIZADO COM SUCESSO!**
 
 **URL Ativa**: https://seduc-contratos-804677531336.southamerica-east1.run.app
 
 Este documento contém instruções para fazer deploy do Sistema SEDUC no Google Cloud Run, garantindo uma URL estável que nunca quebra.
 
-## 🎯 Objetivo
+## Objetivo
 
 Criar uma URL pública e estável que:
-- ✅ Nunca quebra ou expira
-- ✅ Funciona dias/meses depois
-- ✅ Tem HTTPS automático
-- ✅ Instância sempre ativa
-- ✅ Imagem imutável com dados embutidos
+- Nunca quebra ou expira
+- Funciona dias/meses depois
+- Tem HTTPS automático
+- Instância sempre ativa
+- Imagem imutável com dados embutidos
 
-## 📋 Pré-requisitos
+## Pré-requisitos
 
 1. **Google Cloud CLI**: [Instalar](https://cloud.google.com/sdk/docs/install)
 2. **Docker**: [Instalar](https://docs.docker.com/get-docker/)
 3. **Conta Google Cloud**: [Criar conta](https://cloud.google.com/)
 
-## 🚀 Deploy Automático
+## Deploy Automático
 
 ### Opção 1: Script Automático (Recomendado)
 ```bash
@@ -53,7 +53,7 @@ gcloud run deploy seduc-contratos \
   --cpu 1 --memory 1Gi
 ```
 
-## 🐳 Teste Local (Docker)
+## Teste Local (Docker)
 
 Antes do deploy, teste localmente:
 
@@ -68,7 +68,7 @@ docker run -p 8080:8080 seduc-contratos
 
 Acesse: http://localhost:8080
 
-## 🌐 Configuração de Domínio Personalizado
+## Configuração de Domínio Personalizado
 
 1. Acesse: [Google Cloud Console](https://console.cloud.google.com/run)
 2. Selecione o serviço `seduc-contratos`
@@ -76,7 +76,7 @@ Acesse: http://localhost:8080
 4. Configure seu domínio (ex: `contratos.seudominio.com`)
 5. O HTTPS será configurado automaticamente
 
-## 📊 Monitoramento
+## Monitoramento
 
 ### Verificar Status
 ```bash
@@ -92,24 +92,24 @@ gcloud logs read --service=seduc-contratos --limit=50
 - Acesse: [Cloud Run Console](https://console.cloud.google.com/run)
 - Visualize métricas de CPU, memória, requisições
 
-## 🔧 Configurações Importantes
+## Configurações Importantes
 
 ### Imagem Imutável
-- ✅ CSV embutido na imagem
-- ✅ Versões pinadas
-- ✅ Build reproduzível
+- CSV embutido na imagem
+- Versões pinadas
+- Build reproduzível
 
 ### Instância Sempre Ativa
-- ✅ `--min-instances=1`
-- ✅ Não "dorme" nunca
-- ✅ Resposta imediata
+- `--min-instances=1`
+- Não "dorme" nunca
+- Resposta imediata
 
 ### Segurança
-- ✅ HTTPS automático
-- ✅ Acesso público controlado
-- ✅ Logs de acesso
+- HTTPS automático
+- Acesso público controlado
+- Logs de acesso
 
-## 💰 Custos
+## Custos
 
 ### Estimativa Mensal (Região: southamerica-east1)
 - **CPU**: ~$15/mês (1 vCPU sempre ativo)
@@ -122,7 +122,7 @@ gcloud logs read --service=seduc-contratos --limit=50
 - Ajuste CPU/memória conforme necessário
 - Monitore uso real no console
 
-## 🚨 Troubleshooting
+## Troubleshooting
 
 ### Erro: "Project not found"
 ```bash
@@ -151,7 +151,7 @@ docker build -t test .
 gcloud builds log --stream
 ```
 
-## 📱 Compartilhamento
+## Compartilhamento
 
 Após o deploy, você terá uma URL como:
 ```
@@ -159,12 +159,12 @@ https://seduc-contratos-xxxxx-uc.a.run.app
 ```
 
 Esta URL:
-- ✅ Nunca expira
-- ✅ Sempre funciona
-- ✅ HTTPS automático
-- ✅ Acessível de qualquer lugar
+- Nunca expira
+- Sempre funciona
+- HTTPS automático
+- Acessível de qualquer lugar
 
-## 🔄 Atualizações
+## Atualizações
 
 Para atualizar o sistema:
 ```bash
@@ -178,7 +178,7 @@ git push
 ./deploy.sh
 ```
 
-## 📋 Checklist Final
+## Checklist Final
 
 - [ ] Google Cloud CLI instalado
 - [ ] Projeto criado
@@ -190,4 +190,4 @@ git push
 
 ---
 
-**Resultado**: URL pública, estável e profissional que nunca quebra! 🎉
+**Resultado**: URL pública, estável e profissional que nunca quebra!

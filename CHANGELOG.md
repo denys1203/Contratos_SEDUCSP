@@ -4,7 +4,7 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 ## [2.2.0] - 2025-01-02
 
-### 🧹 Limpeza e Otimização
+### Limpeza e Otimização
 - **Remoção do módulo de relatórios PDF** (relatorio_pdf.py)
 - **Limpeza de arquivos não utilizados** (temp_figs/, logs/, notebooks/, sql/, src/, _img/)
 - **Simplificação do requirements.txt** (removidas dependências desnecessárias)
@@ -23,7 +23,7 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 ## [2.1.0] - 2025-01-02
 
-### ✅ Deploy em Produção
+### Deploy em Produção
 - **Deploy realizado com sucesso no Google Cloud Run**
 - **URL pública ativa**: https://seduc-contratos-804677531336.southamerica-east1.run.app
 - **Instância sempre ativa** (min-instances=1)

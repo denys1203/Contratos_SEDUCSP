@@ -207,6 +207,12 @@ config.py
 exemplo_dados.csv
 USAGE.md
 README_DEPLOY.md
+app.json
+Procfile
+runtime.txt
+GITHUB_UPDATE.md
+DEPLOY_INFO.md
+test_docker.sh
 
 # Temporary files
 *.tmp
